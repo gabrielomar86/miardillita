@@ -1,0 +1,83 @@
+/* ===========================================================
+   dashboard.css — página de servicio, a propósito sobria.
+   No comparte nada con el resto del sitio.
+   =========================================================== */
+
+:root{
+  --crema:#FFF8F0;
+  --tinta:#4A2C1A;
+  --tinta-2:#8A6A4E;
+  --rojo:#D62828;
+  --borde:#FFE3C8;
+  --fuente:'Quicksand','Nunito',ui-rounded,-apple-system,'Segoe UI',system-ui,sans-serif;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  font-family:var(--fuente);color:var(--tinta);background:var(--crema);
+  display:grid;place-items:start center;padding:32px 18px 60px;
+}
+[hidden]{display:none!important}
+
+main{width:100%;max-width:420px}
+
+h1{
+  font-size:21px;margin:0 0 16px;font-weight:700;letter-spacing:-.01em;
+}
+
+/* ---------- Puerta ---------- */
+#forma-clave{
+  background:#fff;border:2px solid var(--borde);border-radius:18px;
+  padding:22px 20px;box-shadow:0 10px 26px rgba(122,82,48,.1);
+}
+label{
+  display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--tinta-2);margin:0 0 6px 2px;
+}
+input{
+  width:100%;font:inherit;font-size:16px;color:var(--tinta);
+  padding:11px 14px;border:2px solid var(--borde);border-radius:12px;
+  background:#FFFDFA;outline:none;transition:border-color .2s;
+}
+input:focus{border-color:var(--rojo)}
+button[type=submit]{
+  width:100%;margin-top:12px;font:inherit;font-size:15px;font-weight:700;color:#fff;
+  padding:11px;border:none;border-radius:12px;background:var(--rojo);cursor:pointer;
+  transition:opacity .2s;
+}
+button[type=submit]:hover{opacity:.9}
+button[type=submit]:disabled{opacity:.5;cursor:default}
+.error{
+  color:var(--rojo);font-size:13px;margin:10px 0 0;min-height:1.2em;text-align:center;
+}
+
+/* ---------- Panel ---------- */
+#panel header{display:flex;align-items:center;gap:10px}
+#panel h1{margin:0}
+#btn-recargar{
+  margin-left:auto;border:2px solid var(--borde);background:#fff;color:var(--tinta-2);
+  font-size:15px;line-height:1;border-radius:10px;padding:6px 10px;cursor:pointer;
+}
+#btn-recargar:hover{border-color:var(--rojo);color:var(--rojo)}
+#btn-recargar.girando{animation:girar .7s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+
+.resumen{font-size:13px;color:var(--tinta-2);margin:10px 0 14px}
+
+table{
+  width:100%;border-collapse:collapse;background:#fff;
+  border:2px solid var(--borde);border-radius:14px;overflow:hidden;
+}
+th,td{text-align:left;padding:9px 13px;font-size:14px}
+thead th{
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--tinta-2);font-weight:600;background:#FFF3E6;
+}
+tbody tr+tr td{border-top:1px solid #F5E7D8}
+td.ip{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.n{text-align:right}
+td.n{font-weight:700;font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:#FFFBF5}
+
+.vacio{font-size:13.5px;color:var(--tinta-2);text-align:center;margin:18px 0}

@@ -52,6 +52,30 @@ curl -X POST https://qxdcprntxaohkwmfhfpo.supabase.co/functions/v1/visita \
 
 Responde `{"ok":true,"total":N}`.
 
+## El panel: /dashboard
+
+`https://miardillita.org/dashboard/` muestra una tabla con cada IP y cuántas
+veces entró. Pide una clave, porque la página es pública.
+
+La clave vive como secreto de la función, nunca en el repo. Para cambiarla:
+
+```bash
+supabase secrets set CLAVE_PANEL='la-nueva' --project-ref qxdcprntxaohkwmfhfpo
+```
+
+El cambio aplica enseguida, sin volver a desplegar nada.
+
+La función `resumen` es la que atiende esa página. Devuelve solo el resumen
+agregado —IP y conteo—, nunca las filas sueltas, así que ni con la clave se
+expone el detalle de cada visita. Además solo acepta llamadas desde
+`miardillita.org` y desde `localhost:8765`.
+
+Para volver a desplegarla:
+
+```bash
+supabase functions deploy resumen --project-ref qxdcprntxaohkwmfhfpo --no-verify-jwt
+```
+
 ## Cómo mirar los datos
 
 Panel → **Table Editor** → tabla `visitas`, o bien SQL Editor:
