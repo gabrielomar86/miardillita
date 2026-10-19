@@ -105,9 +105,15 @@ select * from visitas order by creada_en desc limit 50;   -- las últimas
 - **Se registra cada carga**, incluidas las recargas y las tuyas mientras
   pruebas. La columna `sesion` sirve para distinguirlas.
 - **La IP es un dato personal.** Quien entre por el link queda registrado.
-- **No hay límite de llamadas.** Quien descubra la URL de la función puede
-  inflar el contador. Para una página que nadie conoce no es problema; si
-  pasara, se agrega un límite por IP.
+- **La función tiene que estar abierta**, porque cualquiera que abra la página
+  debe poder registrar su visita sin credenciales. Lo que impide que alguien
+  infle el contador es el límite de 10 registros por minuto y por IP
+  (`LIMITE_POR_MINUTO` en la función); pasado eso responde 429 sin guardar.
+- **El filtro de `Origin` no es seguridad.** Esa cabecera la pone el navegador
+  y cualquiera con una terminal la falsifica. Solo evita que otra página web
+  llame desde el navegador de un visitante, y se quita de encima a los bots
+  perezosos. Lo que de verdad protege es el límite por IP, y en el caso del
+  panel, la clave.
 - **El plan gratis pausa el proyecto tras una semana sin actividad.** Si eso
   ocurre, deja de registrar hasta que lo despiertes desde el panel. Las visitas
   perdidas no se recuperan.

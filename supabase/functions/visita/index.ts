@@ -13,7 +13,17 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-/* De dónde aceptamos llamadas. Cualquier otro origen se rechaza. */
+/* Cuántos registros se aceptan por minuto desde la misma IP.
+   No cierra la función —tiene que estar abierta para que cualquiera
+   pueda registrar su visita— pero impide inflar el contador. */
+const LIMITE_POR_MINUTO = 10;
+
+/* De dónde aceptamos llamadas. Ojo: la cabecera Origin la pone el
+   navegador y cualquiera con una terminal la puede falsificar, así
+   que esto no es una barrera de seguridad: solo evita que otra
+   página web llame desde el navegador de un visitante, y se quita
+   de encima a los bots perezosos. Lo que de verdad protege el
+   contador es el límite por IP de arriba. */
 const ORIGENES = [
   'https://miardillita.org',
   'https://www.miardillita.org',
@@ -82,7 +92,9 @@ Deno.serve(async (req: Request) => {
   if (req.method !== 'POST') {
     return new Response('Método no permitido', { status: 405, headers: cabeceras });
   }
-  if (origen && !ORIGENES.includes(origen)) {
+  /* Sin Origin tampoco se pasa: un navegador siempre lo manda en
+     una petición entre dominios como esta. */
+  if (!origen || !ORIGENES.includes(origen)) {
     return new Response('Origen no permitido', { status: 403, headers: cabeceras });
   }
 
@@ -92,6 +104,31 @@ Deno.serve(async (req: Request) => {
   try { cuerpo = JSON.parse(await req.text() || '{}'); } catch (_) { /* da igual */ }
 
   const ip = ipDelCliente(req);
+
+  const sb = createClient(
+    Deno.env.get('SUPABASE_URL')!,
+    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    { auth: { persistSession: false } },
+  );
+
+  /* Freno por IP. Va antes de buscar la ubicación, para no gastar
+     la consulta externa en una visita que igual se va a descartar. */
+  if (ip) {
+    const desde = new Date(Date.now() - 60_000).toISOString();
+    const { count: recientes } = await sb
+      .from('visitas')
+      .select('*', { count: 'exact', head: true })
+      .eq('ip', ip)
+      .gte('creada_en', desde);
+
+    if ((recientes ?? 0) >= LIMITE_POR_MINUTO) {
+      return new Response(JSON.stringify({ ok: false, motivo: 'demasiadas' }), {
+        status: 429,
+        headers: { ...cabeceras, 'Content-Type': 'application/json', 'Retry-After': '60' },
+      });
+    }
+  }
+
   const donde = await ubicacion(ip);
 
   const fila = {
@@ -106,12 +143,6 @@ Deno.serve(async (req: Request) => {
     pantalla: recortar(cuerpo.pantalla, 24),
     sesion:   recortar(cuerpo.sesion, 64),
   };
-
-  const sb = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
-    { auth: { persistSession: false } },
-  );
 
   const { error } = await sb.from('visitas').insert(fila);
   if (error) {

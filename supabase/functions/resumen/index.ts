@@ -54,7 +54,13 @@ Deno.serve(async (req: Request) => {
 
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cabeceras });
   if (req.method !== 'POST') return json({ error: 'Método no permitido' }, 405, cabeceras);
-  if (origen && !ORIGENES.includes(origen)) return json({ error: 'Origen no permitido' }, 403, cabeceras);
+  /* Sin Origin tampoco se pasa: un navegador siempre lo manda en
+     una petición entre dominios como esta. Aun así, lo que de
+     verdad cierra esta función es la clave: la cabecera Origin se
+     puede falsificar desde una terminal. */
+  if (!origen || !ORIGENES.includes(origen)) {
+    return json({ error: 'Origen no permitido' }, 403, cabeceras);
+  }
 
   const esperada = Deno.env.get('CLAVE_PANEL');
   if (!esperada) {
