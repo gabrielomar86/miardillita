@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleDetection": "legacy",
+    "rootDir": "src",
+    "outDir": ".",
+    "strict": true,
+    "alwaysStrict": false,
+    "removeComments": false,
+    "sourceMap": false,
+    "declaration": false,
+    "noEmitOnError": true,
+    "newLine": "lf",
+    "types": [],
+    "skipLibCheck": true
+  },
+  "files": [
+    "src/tipos/globales.d.ts",
+    "src/tipos/cdn.d.ts",
+    "src/tipos/chat.d.ts",
+    "src/tipos/dashboard.d.ts",
+    "src/assets/art.ts",
+    "src/assets/datos.ts",
+    "src/assets/pdf.ts",
+    "src/assets/app.ts",
+    "src/assets/visitas.ts",
+    "src/chat/config.ts",
+    "src/chat/chat.ts",
+    "src/dashboard/dashboard.ts"
+  ]
+}

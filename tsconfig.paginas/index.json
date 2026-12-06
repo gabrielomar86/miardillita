@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "files": [
+    "../src/tipos/globales.d.ts",
+    "../src/tipos/cdn.d.ts",
+    "../src/tipos/chat.d.ts",
+    "../src/tipos/dashboard.d.ts",
+    "../src/assets/art.ts",
+    "../src/assets/datos.ts",
+    "../src/assets/pdf.ts",
+    "../src/assets/app.ts",
+    "../src/assets/visitas.ts"
+  ]
+}

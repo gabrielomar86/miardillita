@@ -7,7 +7,9 @@ estático sirve. Opciones, de la más simple a la más manual:
 
 1. Entra a <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → **Pages**
    → **Upload assets**.
-2. Arrastra la carpeta completa del proyecto. Se publica en segundos.
+2. Arrastra la carpeta completa del proyecto. Se publica en segundos. Antes,
+   compila (`npm run build`, mira "Si cambias el código") y **no subas
+   `node_modules/`**: no hace falta y pesa mucho.
 3. En **Custom domains**, agrega `miardillita.org`.
 4. Si el dominio ya está en Cloudflare, el DNS se configura solo. Si no, en tu
    registrador cambia los *nameservers* a los que te indique Cloudflare.
@@ -17,6 +19,7 @@ HTTPS automático y gratis.
 ## Opción B — Netlify (la más rápida de todas)
 
 1. Entra a <https://app.netlify.com/drop> y arrastra la carpeta del proyecto.
+   Antes, compila (`npm run build`) y **no subas `node_modules/`**.
 2. Ya está publicada en una URL temporal.
 3. **Domain settings** → **Add custom domain** → `miardillita.org`.
 4. En tu registrador, apunta:
@@ -33,6 +36,27 @@ El archivo `CNAME` de este repo ya contiene `miardillita.org`, así que:
    `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    y `www` como `CNAME` a `<usuario>.github.io`.
 4. Marca **Enforce HTTPS** (puede tardar unos minutos en habilitarse).
+
+GitHub Pages sigue sirviendo los `.js` que están commiteados, tal cual: no
+compila nada en el servidor. Por eso hay que commitear los `.js` generados
+(mira "Si cambias el código").
+
+---
+
+## Si cambias el código
+
+Los fuentes están en `src/` (TypeScript). Los `.js` de `assets/`, `chat/` y
+`dashboard/` son la salida de `tsc`, y son los que cargan los HTML.
+
+1. La primera vez, instala las dependencias: `npm install`.
+2. Revisa los tipos y compila: `npm run check && npm run build`.
+3. Commitea `src/` y los `.js` generados **juntos**.
+
+Nunca edites a mano los `.js` de `assets/`, `chat/` y `dashboard/`: el próximo
+`npm run build` los pisa. Cambia siempre el `.ts` de `src/`.
+
+TypeScript está fijado en 5.9 a propósito: la configuración usa
+`alwaysStrict: false`, que TypeScript 6 y posteriores deprecan.
 
 ---
 
@@ -61,10 +85,12 @@ que hacerlo a mano.
 
 ## Antes de publicar — lista de control
 
-- [ ] Poner `demoSegundos: 0` en `assets/datos.js` (si no, el candado se abre a
-      los pocos segundos en lugar del 21 de septiembre).
+- [ ] Poner `demoSegundos: 0` en `src/assets/datos.ts` y correr `npm run build`
+      (si no, el candado se abre a los pocos segundos en lugar del 21 de
+      septiembre).
 - [ ] Copiar la ilustración a `assets/fotos/ardillitas.jpg`.
-- [ ] Ajustar `aniversario` en `assets/datos.js` con la fecha real.
+- [ ] Ajustar `aniversario` en `src/assets/datos.ts` con la fecha real y correr
+      `npm run build`.
 - [ ] Regenerar el PDF si cambiaste algo: `./tools/generar-pdf.sh`
 - [ ] Abrir la página en el celular para revisarla.
 

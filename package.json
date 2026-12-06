@@ -1,0 +1,11 @@
+{
+  "name": "ardillita-birthday",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.paginas/index.json && tsc -p tsconfig.paginas/chat.json && tsc -p tsconfig.paginas/imprimible.json && tsc -p tsconfig.paginas/dashboard.json"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}
